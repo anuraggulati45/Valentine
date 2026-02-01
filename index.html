@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will you be mine?</title>
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #ffeef2; font-family: sans-serif; overflow: hidden; }
+        #card { text-align: center; background: white; padding: 50px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        button { font-size: 20px; padding: 10px 30px; margin: 10px; border: none; border-radius: 10px; cursor: pointer; }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #888; color: white; position: absolute; }
+    </style>
+</head>
+<body>
+    <div id="card">
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+        <div id="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            const btn = document.getElementById('noBtn');
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('card').innerHTML = "<h1>YAY! See you then! 🎉</h1><p>❤️ ❤️ ❤️</p>";
+        }
+    </script>
+</body>
+</html>
